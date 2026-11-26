@@ -149,3 +149,23 @@ See [LICENSE](LICENSE) for details.
 This project was developed by **Edward Lin** in collaboration with **ChatGPT (OpenAI)**, using iterative design, hardware validation, and hands-on testing.
 
 All code was written from scratch and optimized through continuous refinement.
+
+### Codex quota display
+
+Run the collector on the computer where Codex is already signed in. Supply the
+exact ChatGPT workspace name, an existing trusted SSH alias, and the absolute
+PaperDash directory on the Pi:
+
+    python tools/collect_quota.py --workspace "WORKSPACE NAME" --host PI_ALIAS --directory /path/to/PaperDash
+
+Use `--codex PATH` for a non-default executable or `--wsl DISTRIBUTION` to use
+Windows Codex with SSH inside WSL. The collector sends only window durations,
+remaining percentages, reset times and the snapshot timestamp. Schedule it
+under the signed-in account every 15 minutes with a two-minute execution limit
+and overlapping runs disabled. Disable that job to stop updates.
+
+The Pi uses local time. When a reset passes or a snapshot is over one hour old,
+the panel hides both percentages until a fresh snapshot arrives. Missing data
+shows placeholders. To preview without hardware or account access, run
+`python3 paperdash.py --preview normal --output preview.png`; `empty` and
+`stale` are also available. Preview images are labeled DEMO DATA.

@@ -42,3 +42,7 @@ assets/*_old.json
 secrets.json
 api_keys.json
 
+
+# Local quota snapshots
+/codex-quota.json
+/.codex-quota.*
