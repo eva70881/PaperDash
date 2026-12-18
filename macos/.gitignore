@@ -1,0 +1,6 @@
+.work/
+*.app/
+.DS_Store
+/assets/weather_icons/*.bmp
+/assets/color_weather_icons/*.png
+/preview*.png
